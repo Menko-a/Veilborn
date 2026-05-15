@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function authed() {
+      return request.auth != null;
+    }
+    function isUser(uid) {
+      return authed() && request.auth.uid == uid;
+    }
+    function ownsDoc() {
+      return authed() && resource.data.userId == request.auth.uid;
+    }
+    function createsOwnDoc() {
+      return authed() && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow read, create, update, delete: if isUser(userId);
+    }
+
+    match /resources/{userId} {
+      allow read, create, update, delete: if isUser(userId);
+    }
+
+    match /runs/{runId} {
+      allow read, update, delete: if ownsDoc();
+      allow create: if createsOwnDoc();
+    }
+
+    match /floors/{docId} {
+      allow read, update, delete: if ownsDoc();
+      allow create: if createsOwnDoc();
+    }
+
+    match /cards/{docId} {
+      allow read, update, delete: if ownsDoc();
+      allow create: if createsOwnDoc();
+    }
+
+    match /units/{docId} {
+      allow read, update, delete: if ownsDoc();
+      allow create: if createsOwnDoc();
+    }
+
+    match /perks/{docId} {
+      allow read, update, delete: if ownsDoc();
+      allow create: if createsOwnDoc();
+    }
+
+    match /events/{docId} {
+      allow read, update, delete: if ownsDoc();
+      allow create: if createsOwnDoc();
+    }
+
+    match /transactions/{docId} {
+      allow read, update, delete: if ownsDoc();
+      allow create: if createsOwnDoc();
+    }
+
+    // Public leaderboard reads; writes only for the signed-in user's own rows
+    match /leaderboards/{entryId} {
+      allow read: if true;
+      allow create: if createsOwnDoc();
+      allow update: if ownsDoc();
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "113027634548",
+    "project_id": "veilborn-297d6",
+    "storage_bucket": "veilborn-297d6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:113027634548:android:f8baa211e6bee185508821",
+        "android_client_info": {
+          "package_name": "Veilborn.Project1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDagOpMCcgF03qPBWPfYhC9ZxSnR21E9MI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
